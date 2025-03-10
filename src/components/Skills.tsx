@@ -62,51 +62,6 @@ const Skills = () => {
     { subject: 'Cybersecurity', A: 75, fullMark: 100 },
     { subject: 'Problem Solving', A: 95, fullMark: 100 },
   ];
-// const Skills = () => {
-//   const programmingSkills = [
-//     { name: 'Java', value: 90 },
-//     { name: 'Python', value: 85 },
-//     { name: 'JavaScript', value: 80 },
-//     { name: 'C++', value: 75 },
-//     { name: 'SQL', value: 85 },
-//     { name: 'TypeScript', value: 75 },
-//   ];
-
-//   const webSkills = [
-//     { name: 'React', value: 85 },
-//     { name: 'Node.js', value: 80 },
-//     { name: 'HTML/CSS', value: 90 },
-//     { name: 'Angular', value: 70 },
-//     { name: 'Express', value: 75 },
-//     { name: 'MongoDB', value: 70 },
-//   ];
-
-//   const aiSkills = [
-//     { name: 'Machine Learning', value: 80 },
-//     { name: 'Deep Learning', value: 75 },
-//     { name: 'NLP', value: 70 },
-//     { name: 'Computer Vision', value: 65 },
-//     { name: 'Data Analysis', value: 85 },
-//     { name: 'TensorFlow/PyTorch', value: 75 },
-//   ];
-
-//   const otherSkills = [
-//     { name: 'Git', value: 90 },
-//     { name: 'Docker', value: 75 },
-//     { name: 'AWS', value: 70 },
-//     { name: 'Agile/Scrum', value: 85 },
-//     { name: 'CI/CD', value: 80 },
-//     { name: 'Cybersecurity', value: 75 },
-//   ];
-
-//   const radarData = [
-//     { subject: 'Programming', A: 90, fullMark: 100 },
-//     { subject: 'Web Dev', A: 85, fullMark: 100 },
-//     { subject: 'AI/ML', A: 80, fullMark: 100 },
-//     { subject: 'Database', A: 85, fullMark: 100 },
-//     { subject: 'DevOps', A: 75, fullMark: 100 },
-//     { subject: 'Problem Solving', A: 95, fullMark: 100 },
-//   ];
 
   return (
     <div className="py-20 px-4 bg-muted/30">
