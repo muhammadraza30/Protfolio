@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap');
 @tailwind base;
 @tailwind components;
@@ -126,7 +127,6 @@ body{background:#10100f;color:#eee9df}
 
 /* Typography refinement: keep the editorial serif headings unchanged */
 :root{font-family:'Manrope','DM Sans',sans-serif}
-@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
 body,.hero-description,.about-copy>p,.section-heading-row>p,.project-card>p,.experience-main li,.skill-card>p,.contact-card>p,.resume-panel p{font-family:'Manrope','DM Sans',sans-serif;letter-spacing:-.012em;line-height:1.8}
 .hero h1,.section-heading h2,.project-card h3,.contact-card h2,.education-left h2,.resume-panel h2{font-family:'Playfair Display',Georgia,serif}
 .project-card{position:relative;overflow:hidden;border-radius:26px 8px 26px 8px;padding:clamp(18px,2.2vw,30px);background:linear-gradient(145deg,#1d1b19,#151413);border:1px solid #ffffff18}
