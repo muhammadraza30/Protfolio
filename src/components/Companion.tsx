@@ -17,7 +17,8 @@ function ThreeBuddy({ onReady, onActivate }: { onReady: () => void; onActivate: 
     let cleanup = () => {};
     const mount = async () => {
       try {
-        const THREE: any = await import("https://esm.sh/three@0.181.2");
+        const THREE: any = (window as any).THREE;
+        if (!THREE) throw new Error("Three.js library did not load");
         if (disposed || !host.current) return;
         const scene = new THREE.Scene();
         const camera = new THREE.PerspectiveCamera(32, 1, .1, 100);
