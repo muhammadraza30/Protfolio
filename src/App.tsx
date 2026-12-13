@@ -17,21 +17,21 @@ const projects = [
   },
   {
     number: "02", name: "RAG & Agentic RAG Document Chat", type: "LLM ENGINEERING",
-    description: "A document question-answering experience with switchable traditional and agentic retrieval pipelines, multi-model embeddings, MongoDB Atlas Vector Search and LLM-based reranking.",
+    description: "A document chat application with switchable RAG and Agentic RAG pipelines, two embedding models, MongoDB Atlas Vector Search and LLM-based reranking.",
     stack: ["Python", "FastAPI", "LangChain", "MongoDB Atlas", "Cohere", "OpenRouter"],
-    href: "", action: "", featured: true, visual: "rag"
+    href: "https://github.com/muhammadraza30", action: "Explore GitHub", featured: true, visual: "rag"
   },
   {
     number: "03", name: "Pearls AQI Predictor", type: "MACHINE LEARNING / MLOPS",
-    description: "An automated air-quality forecasting system with a complete ML lifecycle, feature store, model registry and scheduled CI/CD pipelines. Forecasts 96 hours of AQI data.",
+    description: "An automated air-quality forecasting system with a complete ML lifecycle, feature store, model registry and scheduled CI/CD pipelines. The top three models reached an R² of 92% and RMSE of 1.13.",
     stack: ["Python", "FastAPI", "Scikit-learn", "Hopsworks", "GitHub Actions"],
     href: "https://mraza-aqi-predictor.streamlit.app", repo: "https://github.com/muhammadraza30/pearls-aqi-predictor", action: "Live forecast", featured: true, visual: "aqi"
   },
   {
     number: "04", name: "Disaster Prediction System", type: "APPLIED MACHINE LEARNING",
-    description: "A predictive analytics system built on EM-DAT records, with data preprocessing, feature engineering, classifier evaluation and a React dashboard for non-technical users.",
+    description: "A disaster-risk classification dashboard built on EM-DAT records, with feature engineering and model evaluation. Random Forest achieved 89% accuracy.",
     stack: ["Python", "Scikit-learn", "Random Forest", "Pandas", "React"],
-    href: "", action: "", featured: false, visual: "data"
+    href: "https://github.com/muhammadraza30", action: "Explore GitHub", featured: false, visual: "data"
   },
   {
     number: "05", name: "Push Notification System", type: "BACKEND / REAL-TIME",
@@ -40,7 +40,13 @@ const projects = [
     href: "https://github.com/muhammadraza30/push-notification-app", action: "View repository", featured: false, visual: "notify"
   },
   {
-    number: "06", name: "CHARSE — Real-time Chat", type: "JAVA / NETWORK PROGRAMMING",
+    number: "06", name: "Google Forms Auto Filler Bot", type: "PYTHON / BROWSER AUTOMATION",
+    description: "A Selenium automation utility that submits Google Forms from CSV data, handles five different question types and prevents duplicate entries.",
+    stack: ["Python", "Selenium", "CSV"],
+    href: "https://github.com/muhammadraza30", action: "Explore GitHub", featured: false, visual: "notify"
+  },
+  {
+    number: "07", name: "CHARSE — Real-time Chat", type: "JAVA / NETWORK PROGRAMMING",
     description: "A LAN-based messaging application with private and group conversations, authentication and live user search, implemented with Java socket programming.",
     stack: ["Java", "Socket Programming", "OOP"],
     href: "https://github.com/muhammadraza30/Charse-A-Chatting-App", action: "View repository", featured: false, visual: "chat"
@@ -115,9 +121,9 @@ function App() {
       <section className="hero section-wrap">
         <div className="hero-copy">
           <motion.div className="availability" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .12 }}><span className="availability-dot" /> OPEN TO SOFTWARE & AI ENGINEERING OPPORTUNITIES</motion.div>
-          <motion.p className="hero-kicker" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: .2 }}>SOFTWARE ENGINEER <span>×</span> AI ENGINEER <span>×</span> BUILDER</motion.p>
-          <motion.h1 initial={{ opacity: 0, y: 28 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .75, ease: [.22, 1, .36, 1], delay: .18 }}>I turn complex<br /><em>ideas</em> into software<br />that <span className="hero-underlined">works.</span></motion.h1>
-          <motion.p className="hero-description" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .42 }}>I’m Muhammad Raza — a computer science graduate building dependable backend systems, thoughtful web experiences and AI-powered applications.</motion.p>
+          <motion.p className="hero-kicker" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: .2 }}>SOFTWARE ENGINEER <span>×</span> AI ENGINEER <span>×</span> DATA SCIENTIST</motion.p>
+          <motion.h1 initial={{ opacity: 0, y: 28 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .75, ease: [.22, 1, .36, 1], delay: .18 }}>I create<br /><em>digital</em> experiences<br />that <span className="hero-underlined">matter.</span></motion.h1>
+          <motion.p className="hero-description" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .42 }}>I’m Muhammad Raza — a Computer Science graduate and engineer working across backend systems, applied AI, machine learning and full-stack products.</motion.p>
           <motion.div className="hero-actions" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .54 }}>
             <a className="button button-dark" href="#work">Explore my work <ArrowDownRight size={17} /></a>
             <a className="text-link" href="#contact">Let’s talk <ArrowUpRight size={16} /></a>
@@ -131,7 +137,7 @@ function App() {
           <div className="floating-note note-bottom"><Terminal size={14} /><span>ship(); repeat();</span></div>
           <div className="art-index">24°51' N<br />67°00' E</div>
         </motion.div>
-        <div className="hero-bottom"><span>BASED IN KARACHI, PAKISTAN</span><a href="#about">SCROLL TO EXPLORE <ArrowDownRight size={13} /></a><span>AVAILABLE FOR REMOTE / ONSITE</span></div>
+        <div className="hero-bottom"><span>KARACHI, PAKISTAN</span><a href="#about">SCROLL TO EXPLORE <ArrowDownRight size={13} /></a><span>AVAILABLE FOR REMOTE / ONSITE</span></div>
       </section>
 
       <section className="signal-strip"><div className="signal-item"><strong>3.86<span>/4.00</span></strong><small>ACADEMIC CGPA</small></div><div className="signal-item"><strong>40<span>%</span></strong><small>FASTER DEPLOYMENTS</small></div><div className="signal-item"><strong>5<span>×</span></strong><small>CONSECUTIVE MERIT SCHOLARSHIPS</small></div><div className="signal-item"><strong>01</strong><small>HACKATHON FIRST PLACE</small></div></section>
@@ -140,16 +146,16 @@ function App() {
         <SectionHeading eyebrow="A LITTLE ABOUT ME" title={<>Engineering with<br /><em>intention.</em></>} note="A curious engineer who enjoys turning messy problems into clear, useful systems." />
         <div className="about-grid">
           <div className="about-photo-wrap"><img className="about-photo" src="https://raw.githubusercontent.com/muhammadraza30/Protfolio/main/images/my_pic.jpg" alt="Muhammad Raza" loading="lazy" /><div className="photo-label"><span>MUHAMMAD RAZA</span><small>SOFTWARE ENGINEER</small></div><span className="photo-index">01 / 04</span></div>
-          <div className="about-copy"><p className="about-lead">I’m interested in the space where <em>engineering, data and intelligence</em> meet.</p><p>I completed my BS in Computer Science from Iqra University with a 3.86 CGPA. My work spans backend engineering, full-stack product development, machine learning and agentic AI.</p><p>I care about more than getting something to run. I like understanding the system behind it, making the architecture intentional and shipping an experience people can actually use.</p><div className="about-facts"><div><span>01</span><b>Systems thinker</b><small>Architecture before shortcuts</small></div><div><span>02</span><b>Product minded</b><small>Useful beats complicated</small></div><div><span>03</span><b>Always learning</b><small>Currently exploring AWS</small></div></div><a className="inline-link" href="https://www.linkedin.com/in/muhammad-raza4000ba241/" target="_blank" rel="noreferrer">More about my journey <ArrowUpRight size={15} /></a></div>
+          <div className="about-copy"><p className="about-lead">I’m interested in the space where <em>engineering, data and intelligence</em> meet.</p><p>I completed my BS in Computer Science from Iqra University in September 2026 with a CGPA of 3.86/4.00. My work spans backend engineering, full-stack product development, machine learning and agentic AI.</p><p>I care about more than getting something to run. I like understanding the system behind it, making the architecture intentional and shipping an experience people can actually use.</p><div className="about-facts"><div><span>01</span><b>Systems thinker</b><small>Architecture before shortcuts</small></div><div><span>02</span><b>Product minded</b><small>Useful beats complicated</small></div><div><span>03</span><b>Always learning</b><small>Currently self-learning AWS</small></div></div><a className="inline-link" href="https://www.linkedin.com/in/muhammad-raza4000ba241/" target="_blank" rel="noreferrer">More about my journey <ArrowUpRight size={15} /></a></div>
         </div>
       </section>
 
       <section id="work" className="work-section section-wrap section-space">
-        <SectionHeading eyebrow="SELECTED WORK / 2024—2026" title={<>A few things I’ve<br /><em>made real.</em></>} note="A selection of products and experiments across AI, backend engineering and applied machine learning." />
+        <SectionHeading eyebrow="SELECTED WORK / 2024—2026" title={<>A few things I’ve<br /><em>made real.</em></>} note="From agentic automation and retrieval systems to production-minded ML pipelines and real-time applications." />
         <div className="project-grid">
           {projects.map((project, index) => <motion.article className={project.featured ? "project-card featured" : "project-card"} key={project.number} initial={{ opacity: 0, y: 26 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .12 }} transition={{ duration: .55, delay: (index % 2) * .08 }}>
             <div className="project-visual"><ProjectVisual type={project.visual} /><span className="project-number">{project.number}</span></div>
-            <div className="project-meta"><span>{project.type}</span><span>0{index + 1} / 06</span></div>
+            <div className="project-meta"><span>{project.type}</span><span>0{index + 1} / 07</span></div>
             <h3>{project.name}</h3><p>{project.description}</p>
             <div className="tag-list">{project.stack.map(tag => <span key={tag}>{tag}</span>)}</div>
             <div className="project-links">{project.href && <a href={project.href} target="_blank" rel="noreferrer">{project.action} <ArrowUpRight size={15} /></a>}{project.repo && <a href={project.repo} target="_blank" rel="noreferrer">Source code <Github size={14} /></a>}{!project.href && <span className="private-note">Project details available on request</span>}</div>
