@@ -1,6 +1,6 @@
 import { ArrowDown, Download, Github, Linkedin } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { color, motion } from 'framer-motion';
+import { motion } from 'framer-motion';
 
 const Hero = () => {
   const scrollToContact = () => {
