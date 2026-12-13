@@ -1,9 +1,9 @@
-import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { useState, type ReactNode } from "react";
+import { motion } from "framer-motion";
 import {
-  ArrowDownRight, ArrowRight, ArrowUpRight, BriefcaseBusiness, Check,
-  Code2, Download, Github, Globe2, Linkedin, Mail, Menu, X, Sparkles,
-  Terminal, Database, BrainCircuit, Workflow, ExternalLink, MapPin,
+  ArrowDownRight, ArrowUpRight, BriefcaseBusiness, Check,
+  Code2, Github, Linkedin, Mail, Menu, X, Sparkles,
+  Terminal, Database, BrainCircuit, Workflow,
   GraduationCap, Award, Copy, Layers3
 } from "lucide-react";
 import Companion from "./components/Companion";
@@ -62,7 +62,7 @@ const experience = [
 
 const navItems = [{ label: "Work", href: "#work" }, { label: "About", href: "#about" }, { label: "Experience", href: "#experience" }, { label: "Contact", href: "#contact" }];
 
-function SectionHeading({ eyebrow, title, note }: { eyebrow: string; title: string; note?: string }) {
+function SectionHeading({ eyebrow, title, note }: { eyebrow: string; title: ReactNode; note?: string }) {
   return <div className="section-heading">
     <span className="eyebrow"><span className="eyebrow-dot" />{eyebrow}</span>
     <div className="section-heading-row"><h2>{title}</h2>{note && <p>{note}</p>}</div>
