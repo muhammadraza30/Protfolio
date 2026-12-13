@@ -66,6 +66,61 @@ const experience = [
   { role: "Backend Engineer Trainee", company: "360XpertSolutions", place: "Karachi, Pakistan", period: "APR 2025 — MAY 2025", points: ["Built Node.js CRUD applications using ORM and MVC patterns, with REST APIs consumed by frontend clients.", "Integrated PostgreSQL and MongoDB, added WebSocket-based real-time communication and containerized services with Docker."] }
 ];
 
+
+const techLinks: Record<string, { url: string; slug?: string }> = {
+  "FastAPI": {url:"https://fastapi.tiangolo.com/",slug:"fastapi"},
+  "Node.js": {url:"https://nodejs.org/docs/latest/api/",slug:"nodedotjs"},
+  "Express.js": {url:"https://expressjs.com/",slug:"express"},
+  "Fastify": {url:"https://fastify.dev/",slug:"fastify"},
+  "REST APIs": {url:"https://developer.mozilla.org/en-US/docs/Web/HTTP",slug:"openapiinitiative"},
+  "WebSockets": {url:"https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API",slug:"socketdotio"},
+  "JWT Authentication": {url:"https://jwt.io/introduction",slug:"jsonwebtokens"},
+  "React.js": {url:"https://react.dev/",slug:"react"},
+  "Next.js": {url:"https://nextjs.org/docs",slug:"nextdotjs"},
+  "TypeScript": {url:"https://www.typescriptlang.org/docs/",slug:"typescript"},
+  "Tailwind CSS": {url:"https://tailwindcss.com/docs",slug:"tailwindcss"},
+  "HTML": {url:"https://developer.mozilla.org/en-US/docs/Web/HTML",slug:"html5"},
+  "CSS": {url:"https://developer.mozilla.org/en-US/docs/Web/CSS",slug:"css"},
+  "LangChain": {url:"https://docs.langchain.com/",slug:"langchain"},
+  "LangGraph": {url:"https://docs.langchain.com/oss/python/langgraph/overview",slug:"langgraph"},
+  "Composio": {url:"https://docs.composio.dev/",slug:"composio"},
+  "Agentic AI": {url:"https://www.langchain.com/agents",slug:"openai"},
+  "RAG": {url:"https://docs.langchain.com/oss/python/langchain/rag",slug:"readthedocs"},
+  "Agentic RAG": {url:"https://docs.langchain.com/oss/python/langchain/rag",slug:"langchain"},
+  "Prompt Engineering": {url:"https://platform.openai.com/docs/guides/prompt-engineering",slug:"openai"},
+  "Context Engineering": {url:"https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",slug:"anthropic"},
+  "Python": {url:"https://docs.python.org/3/",slug:"python"},
+  "Scikit-learn": {url:"https://scikit-learn.org/stable/",slug:"scikitlearn"},
+  "Pandas": {url:"https://pandas.pydata.org/docs/",slug:"pandas"},
+  "NumPy": {url:"https://numpy.org/doc/",slug:"numpy"},
+  "Feature Engineering": {url:"https://www.hopsworks.ai/dictionary/feature-engineering",slug:"kaggle"},
+  "Model Evaluation": {url:"https://scikit-learn.org/stable/modules/model_evaluation.html",slug:"scikitlearn"},
+  "Hopsworks": {url:"https://docs.hopsworks.ai/",slug:"hopsworks"},
+  "PostgreSQL": {url:"https://www.postgresql.org/docs/",slug:"postgresql"},
+  "MongoDB": {url:"https://www.mongodb.com/docs/",slug:"mongodb"},
+  "MySQL": {url:"https://dev.mysql.com/doc/",slug:"mysql"},
+  "Docker": {url:"https://docs.docker.com/",slug:"docker"},
+  "GitHub Actions": {url:"https://docs.github.com/en/actions",slug:"githubactions"},
+  "RabbitMQ": {url:"https://www.rabbitmq.com/docs",slug:"rabbitmq"},
+  "Postman": {url:"https://learning.postman.com/docs/",slug:"postman"},
+  "Swagger": {url:"https://swagger.io/docs/",slug:"swagger"},
+  "Cohere": {url:"https://docs.cohere.com/",slug:"cohere"},
+  "OpenRouter": {url:"https://openrouter.ai/docs",slug:"openrouter"},
+  "Firebase": {url:"https://firebase.google.com/docs",slug:"firebase"},
+  "Selenium": {url:"https://www.selenium.dev/documentation/",slug:"selenium"},
+  "CSV": {url:"https://developer.mozilla.org/en-US/docs/Web/HTTP",slug:"files"},
+  "Java": {url:"https://docs.oracle.com/en/java/",slug:"openjdk"},
+  "Socket Programming": {url:"https://docs.oracle.com/javase/tutorial/networking/sockets/",slug:"socketdotio"},
+  "OOP": {url:"https://docs.oracle.com/javase/tutorial/java/concepts/",slug:"openjdk"}
+};
+function TechLink({ name }: { name: string }) {
+  const tech = techLinks[name] ?? { url: "https://developer.mozilla.org/" };
+  return <a className="tech-link" href={tech.url} target="_blank" rel="noreferrer" title={`Explore ${name} documentation`}>
+    {tech.slug ? <img src={`https://cdn.simpleicons.org/${tech.slug}/eee9df`} alt="" loading="lazy" onError={e => { e.currentTarget.style.display = "none"; }} /> : <Code2 size={12} aria-hidden="true" />}
+    <span>{name}</span><ArrowUpRight size={10} aria-hidden="true" />
+  </a>;
+}
+
 const navItems = [{ label: "Work", href: "#work" }, { label: "About", href: "#about" }, { label: "Experience", href: "#experience" }, { label: "Contact", href: "#contact" }];
 
 function SectionHeading({ eyebrow, title, note }: { eyebrow: string; title: ReactNode; note?: string }) {
@@ -112,7 +167,7 @@ function App() {
       <a className="brand" href="#top" aria-label="Muhammad Raza home"><span className="brand-mark">mr<span>.</span></span><span className="brand-name">Muhammad Raza</span></a>
       <nav className={menuOpen ? "nav-links open" : "nav-links"} aria-label="Main navigation">
         {navItems.map(item => <a key={item.href} href={item.href} onClick={() => setMenuOpen(false)}>{item.label}</a>)}
-        <a className="nav-resume" href="/Muhammad%20Raza%20CV.pdf" target="_blank" rel="noreferrer">Resume <ArrowUpRight size={14} /></a>
+        <a className="nav-resume" href="/Muhammad%20Raza%20CV%202026.pdf" target="_blank" rel="noreferrer">Resume <ArrowUpRight size={14} /></a>
       </nav>
       <button className="mobile-menu" aria-label={menuOpen ? "Close menu" : "Open menu"} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</button>
     </header>
@@ -158,7 +213,7 @@ function App() {
             <div className="project-visual"><ProjectVisual type={project.visual} /><span className="project-number">{project.number}</span></div>
             <div className="project-meta"><span>{project.type}</span><span>0{index + 1} / 07</span></div>
             <h3>{project.name}</h3><p>{project.description}</p>
-            <div className="tag-list">{project.stack.map(tag => <span key={tag}>{tag}</span>)}</div>
+            <div className="tag-list">{project.stack.map(tag => <TechLink key={tag} name={tag} />)}</div>
             <div className="project-links">{project.href && <a href={project.href} target="_blank" rel="noreferrer">{project.action} <ArrowUpRight size={15} /></a>}{project.repo && <a href={project.repo} target="_blank" rel="noreferrer">Source code <Github size={14} /></a>}{!project.href && <span className="private-note">Project details available on request</span>}</div>
           </motion.article>)}
         </div>
@@ -172,13 +227,13 @@ function App() {
 
       <section id="capabilities" className="skills-section section-wrap section-space">
         <SectionHeading eyebrow="THE TOOLKIT" title={<>Things I’m good<br /><em>at building.</em></>} note="A practical toolkit across the product lifecycle, from data and APIs to interfaces and intelligent workflows." />
-        <div className="skills-grid">{skillGroups.map((group, index) => <motion.div className="skill-card" key={group.title} initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: index * .06 }}><div className="skill-card-top"><group.icon size={20} strokeWidth={1.6} /><span>0{index + 1}</span></div><h3>{group.title}</h3><p>{group.note}</p><div className="skill-tags">{group.skills.map(skill => <span key={skill}>{skill}</span>)}</div></motion.div>)}</div>
+        <div className="skills-grid">{skillGroups.map((group, index) => <motion.div className="skill-card" key={group.title} initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: index * .06 }}><div className="skill-card-top"><group.icon size={20} strokeWidth={1.6} /><span>0{index + 1}</span></div><h3>{group.title}</h3><p>{group.note}</p><div className="skill-tags">{group.skills.map(skill => <TechLink key={skill} name={skill} />)}</div></motion.div>)}</div>
       </section>
 
       <section className="education-section section-wrap section-space">
         <div className="resume-panel">
           <div><span className="eyebrow"><span className="eyebrow-dot" /> THE SHORT VERSION</span><h2>Want the details?<br /><em>They’re right here.</em></h2><p>View my résumé in a new tab or save a PDF copy for later.</p></div>
-          <div className="resume-actions"><a className="button button-dark" href="/Muhammad%20Raza%20CV.pdf" target="_blank" rel="noreferrer">View résumé <ArrowUpRight size={16} /></a><a className="button button-outline" href="/Muhammad%20Raza%20CV.pdf" download="Muhammad-Raza-CV.pdf">Download PDF <ArrowDownRight size={16} /></a></div>
+          <div className="resume-actions"><a className="button button-dark" href="/Muhammad%20Raza%20CV.pdf" target="_blank" rel="noreferrer">View résumé <ArrowUpRight size={16} /></a><a className="button button-outline" href="/Muhammad%20Raza%20CV.pdf" download="Muhammad-Raza-CV-2026.pdf">Download PDF <ArrowDownRight size={16} /></a></div>
         </div>
         <div className="education-card"><div className="education-left"><span className="eyebrow"><span className="eyebrow-dot" /> EDUCATION & RECOGNITION</span><h2>Grounded in<br /><em>curiosity.</em></h2><div className="education-degree"><GraduationCap size={21} /><div><b>Bachelor of Science in Computer Science</b><span>Iqra University · Karachi, Pakistan</span><small>OCT 2022 — SEPT 2026</small></div></div><div className="cgpa"><strong>3.86</strong><span>/ 4.00 CGPA</span></div></div><div className="education-right"><div className="award-row"><Award size={19} /><div><b>Meritorious Certificate</b><span>Perfect 4.0 GPA in the latest semester</span></div></div><div className="award-row"><Award size={19} /><div><b>Merit Scholarship</b><span>Awarded for 5 consecutive semesters</span></div></div><div className="award-row"><Award size={19} /><div><b>HR Overseas Hackathon — 1st Place</b><span>Won the final round with the team</span></div></div><a className="inline-link" href="https://github.com/muhammadraza30" target="_blank" rel="noreferrer">See what I’m building next <ArrowUpRight size={15} /></a></div></div>
       </section>
