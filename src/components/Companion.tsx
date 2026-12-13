@@ -14,7 +14,7 @@ function ThreeBuddy({ onReady }: { onReady: () => void }) {
     let disposed = false, renderer: any, frame = 0, cleanup = () => {};
     const mount = async () => {
       try {
-        const THREE: any = await import(/* @vite-ignore */ "https://esm.sh/three@0.181.2");
+        const THREE: any = await import("three");
         if (disposed || !host.current) return;
         const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(34, 1, .1, 100);
         camera.position.set(0, 0, 5.4);
