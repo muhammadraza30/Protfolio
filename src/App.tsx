@@ -4,7 +4,7 @@ import {
   ArrowDownRight, ArrowUpRight, BriefcaseBusiness, Check,
   Code2, Github, Linkedin, Mail, Menu, X, Sparkles,
   Terminal, Database, BrainCircuit, Workflow,
-  GraduationCap, Award, Copy, Layers3
+  Award, Copy, Layers3
 } from "lucide-react";
 import Companion from "./components/Companion";
 
