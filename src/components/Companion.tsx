@@ -52,8 +52,8 @@ function ThreeBuddy({ onReady, onActivate }: { onReady: () => void; onActivate: 
         addSphere(buddy, cream, [0, -.39, .59], [.59, .52, .17]);
         addSphere(buddy, orangeShade, [0, -.88, -.02], [.48, .16, .4]);
         const head = new THREE.Group(); head.position.set(0, .38, .02); buddy.add(head);
-        const earL = addSphere(head, orangeShade, [-.83, .02, -.01], [.31, .4, .19]);
-        const earR = addSphere(head, orangeShade, [.83, .02, -.01], [.31, .4, .19]);
+        addSphere(head, orangeShade, [-.83, .02, -.01], [.31, .4, .19]);
+        addSphere(head, orangeShade, [.83, .02, -.01], [.31, .4, .19]);
         addSphere(head, cream, [-.84, .02, .15], [.19, .27, .07]);
         addSphere(head, cream, [.84, .02, .15], [.19, .27, .07]);
         addSphere(head, orange, [0, .12, .36], [.72, .66, .43]);
@@ -68,7 +68,7 @@ function ThreeBuddy({ onReady, onActivate }: { onReady: () => void; onActivate: 
         addSphere(head, orangeShade, [0, -.17, .79], [.085, .055, .04]);
         const smileCurve = new THREE.QuadraticBezierCurve3(new THREE.Vector3(-.16,-.29,.78),new THREE.Vector3(0,-.43,.82),new THREE.Vector3(.16,-.29,.78));
         const smile = new THREE.Mesh(new THREE.TubeGeometry(smileCurve, 24, .025, 8, false), mouthMat); head.add(smile);
-        const mouth = addSphere(head, mouthMat, [0, -.345, .785], [.16, .065, .025]);
+        addSphere(head, mouthMat, [0, -.345, .785], [.16, .065, .025]);
         const browsMat = new THREE.MeshStandardMaterial({color:0x8e3d1d,roughness:.6});
         const browL = new THREE.Mesh(new THREE.CapsuleGeometry(.025,.18,4,10),browsMat); browL.position.set(-.29,.32,.78); browL.rotation.z=.45; head.add(browL);
         const browR = browL.clone(); browR.position.x=.29; browR.rotation.z=-.45; head.add(browR);
@@ -79,8 +79,8 @@ function ThreeBuddy({ onReady, onActivate }: { onReady: () => void; onActivate: 
         const armR = new THREE.Group(); armR.position.set(.73,-.23,.05); buddy.add(armR);
         const arm2 = new THREE.Mesh(new THREE.CapsuleGeometry(.13,.36,8,18),orange); arm2.rotation.z=-.45; arm2.position.set(.04,-.05,0); armR.add(arm2);
         addSphere(armR, cream, [.11,-.29,.02], [.16,.16,.14]);
-        const legL = addSphere(buddy, orangeShade, [-.36,-1.02,.02], [.25,.3,.3]);
-        const legR = addSphere(buddy, orangeShade, [.36,-1.02,.02], [.25,.3,.3]);
+        addSphere(buddy, orangeShade, [-.36,-1.02,.02], [.25,.3,.3]);
+        addSphere(buddy, orangeShade, [.36,-1.02,.02], [.25,.3,.3]);
         addSphere(buddy, cream, [-.36,-1.14,.19], [.2,.12,.22]);
         addSphere(buddy, cream, [.36,-1.14,.19], [.2,.12,.22]);
 
