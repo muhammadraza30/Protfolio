@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { MessageCircle, X } from "lucide-react";
 
 function ThreeBuddy({ onReady }: { onReady: () => void }) {
@@ -106,10 +106,11 @@ function ThreeBuddy({ onReady }: { onReady: () => void }) {
 export default function Companion() {
   const [open, setOpen] = useState(false);
   const [ready, setReady] = useState(false);
+  const markReady = useCallback(() => setReady(true), []);
   return <div className="companion-widget">
     <div className="companion-label">{open ? "YOUR BUILD BUDDY" : "NEED A HAND?"}</div>
     <div className="companion-character">
-      <ThreeBuddy onReady={() => setReady(true)} />
+      <ThreeBuddy onReady={markReady} />
       {!ready && <div className="buddy-fallback"><span className="buddy-eye left" /><span className="buddy-eye right" /><span className="buddy-mouth" /><i /></div>}
     </div>
     {open && <div className="companion-popover"><button className="companion-close" aria-label="Close companion" onClick={() => setOpen(false)}><X size={15} /></button><span className="eyebrow"><span className="eyebrow-dot" /> HEY THERE!</span><b>I’m Raza’s tiny build buddy.</b><p>Take a look around. The best way to know what I can do is to explore the projects.</p><a href="#work" onClick={() => setOpen(false)}>Explore the work ↗</a></div>}
