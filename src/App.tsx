@@ -115,10 +115,13 @@ const techLinks: Record<string, { url: string; slug?: string }> = {
 };
 function TechLink({ name }: { name: string }) {
   const tech = techLinks[name] ?? { url: "https://developer.mozilla.org/" };
-  return <a className="tech-link" href={tech.url} target="_blank" rel="noreferrer" title={`Explore ${name} documentation`}>
-    {tech.slug ? <img src={`https://cdn.simpleicons.org/${tech.slug}/eee9df`} alt="" loading="lazy" onError={e => { e.currentTarget.src = "https://cdn.simpleicons.org/code/eee9df"; }} /> : <Code2 size={12} aria-hidden="true" />}
-    <span>{name}</span><ArrowUpRight size={10} aria-hidden="true" />
-  </a>;
+  const safeUrl = tech.url;
+  return <div className="tech-item">
+    <a className="tech-icon-link" href={safeUrl} target="_blank" rel="noopener noreferrer" aria-label={`Open ${name} official website`} title={`${name} official website`}>
+      {tech.slug ? <><img src={`https://cdn.simpleicons.org/${tech.slug}`} alt="" loading="lazy" onError={e => { e.currentTarget.style.display = "none"; e.currentTarget.parentElement?.classList.add("icon-fallback"); }} /><Code2 className="tech-icon-fallback" size={16} aria-hidden="true" /></> : <Code2 size={16} aria-hidden="true" />}
+    </a>
+    <a className="tech-name-link" href={safeUrl} target="_blank" rel="noopener noreferrer" title={`Read ${name} documentation`}>{name}<ArrowUpRight size={10} aria-hidden="true" /></a>
+  </div>;
 }
 
 const navItems = [{ label: "Work", href: "#work" }, { label: "About", href: "#about" }, { label: "Experience", href: "#experience" }, { label: "Contact", href: "#contact" }];
