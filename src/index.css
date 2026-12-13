@@ -207,3 +207,39 @@ body,.hero-description,.about-copy>p,.section-heading-row>p,.project-card>p,.exp
 .skill-tags .tech-link{font-size:10px;padding:8px 10px}
 .project-card .tag-list{margin-top:18px}
 .skill-card .skill-tags{margin-top:18px}
+
+/* Accessible two-link technology chips with native brand colours */
+.tech-item{display:inline-grid;grid-template-columns:30px minmax(0,1fr);align-items:center;gap:7px;min-height:36px;padding:3px 10px 3px 4px;border:1px solid #ffffff24;border-radius:999px 9px 999px 9px;background:#ffffff06;color:#e8e1d6;max-width:100%;min-width:0;transition:transform .22s ease,border-color .22s ease,background .22s ease}
+.tech-item:hover{transform:translateY(-2px);border-color:#f07816;background:#f0781612}
+.tech-icon-link{width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:#ffffff0b;flex:none;overflow:hidden}
+.tech-icon-link img{width:16px;height:16px;object-fit:contain;display:block}
+.tech-icon-link>svg{width:16px;height:16px;color:#b8ab9b}
+.tech-icon-link .tech-icon-fallback{display:none}
+.tech-icon-link.icon-fallback .tech-icon-fallback{display:block}
+.tech-name-link{display:inline-flex;align-items:center;gap:4px;min-width:0;color:#d8d0c5;font:500 10px/1.2 'Manrope',sans-serif;text-decoration:none;white-space:nowrap}
+.tech-name-link>svg{flex:none;opacity:.55}
+.tech-icon-link:focus-visible,.tech-name-link:focus-visible{outline:2px solid #f07816;outline-offset:3px}
+.tag-list,.skill-tags{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.skill-tags .tech-item{min-height:34px}
+@media(max-width:680px){.tag-list,.skill-tags{gap:7px}.tech-item{min-height:34px;grid-template-columns:27px minmax(0,1fr);gap:5px;padding:3px 8px 3px 3px}.tech-icon-link{width:26px;height:26px}.tech-icon-link img{width:15px;height:15px}.tech-name-link{font-size:9px}.project-grid{min-width:0}.project-card{min-width:0}.skills-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.skill-card{min-width:0;overflow:hidden}}
+@media(max-width:390px){.skills-grid{grid-template-columns:1fr}.tech-name-link{font-size:10px}}
+/* Companion canvas and touch-safe chat */
+.companion-widget{width:176px;height:206px;right:14px;bottom:12px;pointer-events:none}
+.companion-character{position:absolute;right:4px;bottom:0;width:164px;height:174px;padding:0;border:0;background:transparent;cursor:pointer;pointer-events:auto;overflow:visible}
+.buddy-canvas{position:absolute;inset:0;z-index:2;pointer-events:none}
+.buddy-canvas canvas{width:100%!important;height:100%!important;display:block}
+.buddy-fallback{left:37px;top:30px;width:88px;height:102px;border-radius:47% 47% 43% 43%;background:radial-gradient(circle at 36% 24%,#ffad58 0,#f07816 48%,#c84b08 100%);box-shadow:inset -8px -9px 0 #b84a12,0 12px 24px #26170f30;z-index:1}
+.buddy-fallback:before,.buddy-fallback:after{top:7px;width:22px;height:27px;border:5px solid #d85b10;background:#ffe4cb;z-index:-1}
+.buddy-eye{top:39px;width:13px;height:16px;background:#fffaf0;box-shadow:inset 0 -2px 0 #d8d0c2}
+.buddy-eye:after{content:"";display:block;width:7px;height:9px;margin:4px auto;background:#176d68;border-radius:50%}
+.buddy-eye.left{left:23px}.buddy-eye.right{right:23px}
+.buddy-mouth{left:37px;top:65px;width:15px;height:9px;border-bottom:3px solid #51251b}
+.buddy-fallback i{top:88px;left:27px;width:34px;height:24px;background:#ffe8cc;border-radius:50%}
+.companion-label{right:12px;top:0;font-size:7px}
+.companion-toggle{right:0;bottom:0;z-index:5;pointer-events:auto;cursor:pointer}
+.buddy-chat{z-index:8;right:0;bottom:218px;width:min(360px,calc(100vw - 28px));height:min(490px,calc(100dvh - 250px));min-height:300px;border-radius:22px 8px 22px 8px}
+.buddy-chat-messages{overscroll-behavior:contain}
+@media(max-width:680px){.companion-widget{right:7px;bottom:7px;width:152px;height:182px}.companion-character{width:142px;height:150px;right:1px}.companion-label{right:6px;font-size:6px}.companion-toggle{width:34px;height:34px}.buddy-chat{right:0;bottom:192px;width:min(340px,calc(100vw - 20px));height:min(440px,calc(100dvh - 215px));min-height:280px}}
+@media(max-width:360px){.companion-widget{right:3px;bottom:4px;transform:scale(.88);transform-origin:bottom right}.buddy-chat{width:calc(100vw - 16px);right:0}}
+@media(max-height:600px){.buddy-chat{height:calc(100dvh - 170px);min-height:220px;bottom:180px}}
+@media(prefers-reduced-motion:reduce){.buddy-canvas{display:none}.buddy-fallback{display:block}}
