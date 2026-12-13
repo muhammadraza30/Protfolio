@@ -243,3 +243,26 @@ body,.hero-description,.about-copy>p,.section-heading-row>p,.project-card>p,.exp
 @media(max-width:360px){.companion-widget{right:3px;bottom:4px;transform:scale(.88);transform-origin:bottom right}.buddy-chat{width:calc(100vw - 16px);right:0}}
 @media(max-height:600px){.buddy-chat{height:calc(100dvh - 170px);min-height:220px;bottom:180px}}
 @media(prefers-reduced-motion:reduce){.buddy-canvas{display:none}.buddy-fallback{display:block}}
+
+/* Local organization marks and profile image */
+.experience-identity{display:flex;align-items:center;gap:13px;min-width:0}
+.experience-logo{width:54px;height:54px;flex:0 0 54px;object-fit:contain;padding:6px;background:#fff;border:1px solid #e6dfd3;border-radius:13px}
+.education-degree{display:flex;align-items:center;gap:13px}
+.education-logo{width:58px;height:58px;flex:0 0 58px;object-fit:contain;padding:5px;background:#fff;border:1px solid #e5dfd4;border-radius:12px}
+.about-photo{object-fit:cover;object-position:center 28%}
+@media(max-width:680px){.experience-identity{gap:10px}.experience-logo{width:46px;height:46px;flex-basis:46px}.education-logo{width:50px;height:50px;flex-basis:50px}}
+/* Hide deployment badge if supplied by a badge snippet */
+.netlify-badge,.netlify-deploy-badge,[class*="netlify-badge"],[id*="netlify-badge"],a[href*="netlify.com"][class*="badge"]{display:none!important;visibility:hidden!important;pointer-events:none!important}
+/* Fluid companion sizing and viewport-safe chat */
+.companion-widget{width:clamp(88px,12vw,142px)!important;height:clamp(104px,14vw,164px)!important;right:clamp(8px,1.5vw,18px)!important;bottom:clamp(8px,1.4vh,16px)!important;transform:none!important;z-index:120!important}
+.companion-character{width:100%!important;height:calc(100% - 18px)!important;right:0!important;bottom:14px!important;pointer-events:auto!important;overflow:visible}
+.buddy-canvas{pointer-events:none!important}
+.companion-label{right:0!important;top:0!important;font-size:clamp(5px,.55vw,7px)!important;padding:5px 7px!important;white-space:nowrap}
+.companion-toggle{width:clamp(29px,3vw,36px)!important;height:clamp(29px,3vw,36px)!important;right:0!important;bottom:0!important}
+.buddy-chat{position:fixed!important;right:clamp(10px,2vw,24px)!important;bottom:clamp(60px,9vh,100px)!important;width:min(360px,calc(100vw - 24px))!important;height:min(490px,calc(100dvh - 100px))!important;min-height:min(300px,calc(100dvh - 110px))!important;z-index:9999!important;pointer-events:auto!important;isolation:isolate}
+.buddy-chat *{pointer-events:auto}
+.buddy-chat-messages{min-height:0;overscroll-behavior:contain}
+.buddy-chat-form{flex:0 0 auto}
+@media(max-width:680px){.companion-widget{width:clamp(76px,22vw,104px)!important;height:clamp(90px,25vw,120px)!important;right:7px!important;bottom:7px!important}.companion-character{height:calc(100% - 15px)!important}.companion-label{font-size:5px!important;padding:4px 5px!important}.buddy-chat{right:10px!important;bottom:calc(clamp(90px,25vw,120px) + 20px)!important;width:calc(100vw - 20px)!important;height:min(440px,calc(100dvh - 155px))!important;min-height:min(260px,calc(100dvh - 165px))!important}.buddy-chat-head,.buddy-chat-foot{flex:0 0 auto}}
+@media(max-width:360px){.companion-widget{width:76px!important;height:90px!important}.buddy-chat{width:calc(100vw - 16px)!important;right:8px!important}}
+@media(max-height:560px){.buddy-chat{height:calc(100dvh - 78px)!important;min-height:190px!important;bottom:64px!important}.companion-widget{width:82px!important;height:96px!important}}
