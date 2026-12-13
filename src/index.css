@@ -266,3 +266,14 @@ body,.hero-description,.about-copy>p,.section-heading-row>p,.project-card>p,.exp
 @media(max-width:680px){.companion-widget{width:clamp(76px,22vw,104px)!important;height:clamp(90px,25vw,120px)!important;right:7px!important;bottom:7px!important}.companion-character{height:calc(100% - 15px)!important}.companion-label{font-size:5px!important;padding:4px 5px!important}.buddy-chat{right:10px!important;bottom:calc(clamp(90px,25vw,120px) + 20px)!important;width:calc(100vw - 20px)!important;height:min(440px,calc(100dvh - 155px))!important;min-height:min(260px,calc(100dvh - 165px))!important}.buddy-chat-head,.buddy-chat-foot{flex:0 0 auto}}
 @media(max-width:360px){.companion-widget{width:76px!important;height:90px!important}.buddy-chat{width:calc(100vw - 16px)!important;right:8px!important}}
 @media(max-height:560px){.buddy-chat{height:calc(100dvh - 78px)!important;min-height:190px!important;bottom:64px!important}.companion-widget{width:82px!important;height:96px!important}}
+
+/* Hide the Netlify "Powered by" attribution badge if injected or linked externally */
+a[href*="netlify.com"][href*="badge"],
+a[href*="netlify.com"][aria-label*="Netlify" i],
+a[href*="netlify.com"][title*="Netlify" i],
+a[href*="netlify.com"].netlify-badge,
+a[href*="netlify.app"][aria-label*="Netlify" i],
+iframe[src*="netlify.com"][title*="Netlify" i],
+.netlify-badge,.netlify-deploy-badge,[class*="netlify-badge"],[id*="netlify-badge"]{
+  display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important;
+}
