@@ -132,6 +132,10 @@ export default function Companion(){
   const [messages,setMessages]=useState<ChatMessage[]>([{role:"buddy",text:"Hey! I’m Raza’s build buddy. Ask me about his projects, skills or experience. You can type or use your microphone."}]);
   const [draft,setDraft]=useState(""),[speaking,setSpeaking]=useState(false),[listening,setListening]=useState(false),[voiceOn,setVoiceOn]=useState(true);
   const recognition=useRef<SpeechRecognitionInstance|null>(null);
+  const chatRef=useRef<HTMLElement|null>(null);
+  const messagesRef=useRef<HTMLDivElement|null>(null);
+  useEffect(()=>{if(!open)return;const previous=document.activeElement as HTMLElement|null;const focusTimer=window.setTimeout(()=>chatRef.current?.querySelector<HTMLInputElement>("input")?.focus(),50);const onKeyDown=(event:KeyboardEvent)=>{if(event.key==="Escape"){event.preventDefault();setOpen(false);}};window.addEventListener("keydown",onKeyDown);return()=>{window.clearTimeout(focusTimer);window.removeEventListener("keydown",onKeyDown);previous?.focus?.();};},[open]);
+  useEffect(()=>{if(open&&messagesRef.current)messagesRef.current.scrollTop=messagesRef.current.scrollHeight;},[messages,open]);
   const markReady=useCallback(()=>setReady(true),[]);
   const send=useCallback((raw:string)=>{const text=raw.trim();if(!text)return;const answer=replyTo(text);setMessages(prev=>[...prev,{role:"visitor",text},{role:"buddy",text:answer}]);setDraft("");if(voiceOn&&"speechSynthesis"in window){window.speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(answer);utterance.rate=.98;utterance.pitch=1.08;utterance.onstart=()=>setSpeaking(true);utterance.onend=()=>setSpeaking(false);window.speechSynthesis.speak(utterance);}},[voiceOn]);
   const submit=(event:FormEvent)=>{event.preventDefault();send(draft);};
@@ -143,9 +147,9 @@ export default function Companion(){
       <ThreeBuddy onReady={markReady} onActivate={()=>setOpen(true)}/>
       {!ready&&<div className="buddy-fallback" aria-hidden="true"><span className="buddy-eye left"/><span className="buddy-eye right"/><span className="buddy-mouth"/><i/></div>}
     </button>
-    {open&&<section className="buddy-chat" aria-label="Chat with Raza's companion">
+    {open&&<section ref={chatRef} className="buddy-chat" role="dialog" aria-modal="false" aria-label="Chat with Raza companion">
       <header className="buddy-chat-head"><span className="buddy-avatar"><Sparkles size={15}/></span><div><b>Raza’s build buddy</b><small><i/> Here to help you explore</small></div><button type="button" onClick={()=>setOpen(false)} aria-label="Close chat"><X size={17}/></button></header>
-      <div className="buddy-chat-messages" aria-live="polite">{messages.map((message,index)=><div className={message.role==="visitor"?"buddy-message visitor":"buddy-message"} key={index}>{message.text}</div>)}</div>
+      <div ref={messagesRef} className="buddy-chat-messages" aria-live="polite">{messages.map((message,index)=><div className={message.role==="visitor"?"buddy-message visitor":"buddy-message"} key={index}>{message.text}</div>)}</div>
       <form className="buddy-chat-form" onSubmit={submit}><button type="button" className={listening?"buddy-tool active":"buddy-tool"} onClick={toggleMic} aria-label={listening?"Stop listening":"Speak"}>{listening?<MicOff size={17}/>:<Mic size={17}/>}</button><input value={draft} onChange={event=>setDraft(event.target.value)} placeholder={listening?"Listening…":"Ask me anything…"} aria-label="Message the companion"/><button className="buddy-send" type="submit" aria-label="Send message" disabled={!draft.trim()}><Send size={16}/></button></form>
       <footer className="buddy-chat-foot"><span>{listening?"LISTENING TO YOU":speaking?"SPEAKING…":"VOICE CHAT READY"}</span><button type="button" onClick={()=>{if(speaking)window.speechSynthesis.cancel();setVoiceOn(value=>!value);}} aria-label={voiceOn?"Mute voice replies":"Enable voice replies"}>{voiceOn?<Volume2 size={14}/>:<VolumeX size={14}/>} {voiceOn?"Voice on":"Voice off"}</button></footer>
     </section>}
