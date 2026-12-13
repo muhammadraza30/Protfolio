@@ -116,7 +116,7 @@ const techLinks: Record<string, { url: string; slug?: string }> = {
 function TechLink({ name }: { name: string }) {
   const tech = techLinks[name] ?? { url: "https://developer.mozilla.org/" };
   return <a className="tech-link" href={tech.url} target="_blank" rel="noreferrer" title={`Explore ${name} documentation`}>
-    {tech.slug ? <img src={`https://cdn.simpleicons.org/${tech.slug}/eee9df`} alt="" loading="lazy" onError={e => { e.currentTarget.style.display = "none"; }} /> : <Code2 size={12} aria-hidden="true" />}
+    {tech.slug ? <img src={`https://cdn.simpleicons.org/${tech.slug}/eee9df`} alt="" loading="lazy" onError={e => { e.currentTarget.src = "https://cdn.simpleicons.org/code/eee9df"; }} /> : <Code2 size={12} aria-hidden="true" />}
     <span>{name}</span><ArrowUpRight size={10} aria-hidden="true" />
   </a>;
 }
@@ -182,7 +182,7 @@ function App() {
           <motion.div className="hero-actions" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .54 }}>
             <a className="button button-dark" href="#work">Explore my work <ArrowDownRight size={17} /></a>
             <a className="text-link" href="#contact">Let’s talk <ArrowUpRight size={16} /></a>
-            <a className="text-link resume-quick-link" href="/Muhammad%20Raza%20CV.pdf" target="_blank" rel="noreferrer">View CV <ArrowUpRight size={16} /></a>
+            <a className="text-link resume-quick-link" href="/Muhammad%20Raza%20CV%202026.pdf" target="_blank" rel="noreferrer">View CV <ArrowUpRight size={16} /></a>
           </motion.div>
         </div>
         <motion.div className="hero-art" initial={{ opacity: 0, scale: .94, y: 20 }} animate={{ opacity: 1, scale: 1, y: 0 }} transition={{ duration: .9, delay: .32 }}>
@@ -233,7 +233,7 @@ function App() {
       <section className="education-section section-wrap section-space">
         <div className="resume-panel">
           <div><span className="eyebrow"><span className="eyebrow-dot" /> THE SHORT VERSION</span><h2>Want the details?<br /><em>They’re right here.</em></h2><p>View my résumé in a new tab or save a PDF copy for later.</p></div>
-          <div className="resume-actions"><a className="button button-dark" href="/Muhammad%20Raza%20CV.pdf" target="_blank" rel="noreferrer">View résumé <ArrowUpRight size={16} /></a><a className="button button-outline" href="/Muhammad%20Raza%20CV.pdf" download="Muhammad-Raza-CV-2026.pdf">Download PDF <ArrowDownRight size={16} /></a></div>
+          <div className="resume-actions"><a className="button button-dark" href="/Muhammad%20Raza%20CV%202026.pdf" target="_blank" rel="noreferrer">View résumé <ArrowUpRight size={16} /></a><a className="button button-outline" href="/Muhammad%20Raza%20CV%202026.pdf" download="Muhammad-Raza-CV-2026.pdf">Download PDF <ArrowDownRight size={16} /></a></div>
         </div>
         <div className="education-card"><div className="education-left"><span className="eyebrow"><span className="eyebrow-dot" /> EDUCATION & RECOGNITION</span><h2>Grounded in<br /><em>curiosity.</em></h2><div className="education-degree"><GraduationCap size={21} /><div><b>Bachelor of Science in Computer Science</b><span>Iqra University · Karachi, Pakistan</span><small>OCT 2022 — SEPT 2026</small></div></div><div className="cgpa"><strong>3.86</strong><span>/ 4.00 CGPA</span></div></div><div className="education-right"><div className="award-row"><Award size={19} /><div><b>Meritorious Certificate</b><span>Perfect 4.0 GPA in the latest semester</span></div></div><div className="award-row"><Award size={19} /><div><b>Merit Scholarship</b><span>Awarded for 5 consecutive semesters</span></div></div><div className="award-row"><Award size={19} /><div><b>HR Overseas Hackathon — 1st Place</b><span>Won the final round with the team</span></div></div><a className="inline-link" href="https://github.com/muhammadraza30" target="_blank" rel="noreferrer">See what I’m building next <ArrowUpRight size={15} /></a></div></div>
       </section>
